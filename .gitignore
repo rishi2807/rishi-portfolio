@@ -1,2 +1,5 @@
 sshkey
 sshkey.pub
+node_modules/
+_site/
+.DS_Store
