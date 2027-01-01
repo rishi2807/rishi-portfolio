@@ -1,0 +1,62 @@
+[
+  {
+    "from": "/figma-plugin-case-study.html",
+    "to": "/case-studies/figma-plugin/"
+  },
+  {
+    "from": "/Chrome_Extension_Audit_Tool_Case_Study.html",
+    "to": "/case-studies/chrome-extension/"
+  },
+  {
+    "from": "/Latest_search-ai-case-study.html",
+    "to": "/case-studies/search-ai/"
+  },
+  {
+    "from": "/assets/Rishi_Portfolio_Case_Study.html",
+    "to": "/case-studies/building-this-portfolio/"
+  },
+  {
+    "from": "/assets/case-styleguide.html",
+    "to": "/case-studies/ai-style-guide/"
+  },
+  {
+    "from": "/assets/case-workflow.html",
+    "to": "/case-studies/workflow-hub/"
+  },
+  {
+    "from": "/assets/case-carina.html",
+    "to": "/case-studies/carina-framework/"
+  },
+  {
+    "from": "/assets/case-phoenix.html",
+    "to": "/case-studies/phoenix-onboarding/"
+  },
+  {
+    "from": "/assets/case-audit.html",
+    "to": "/case-studies/content-audit/"
+  },
+  {
+    "from": "/assets/case-conjunctions.html",
+    "to": "/case-studies/subordinating-conjunctions/"
+  },
+  {
+    "from": "/assets/case-outside.html",
+    "to": "/case-studies/cross-functional-framework/"
+  },
+  {
+    "from": "/assets/case-calculator.html",
+    "to": "/case-studies/meeting-space-calculator/"
+  },
+  {
+    "from": "/assets/case-spp.html",
+    "to": "/case-studies/spp-reporting/"
+  },
+  {
+    "from": "/assets/case-workshops.html",
+    "to": "/case-studies/product-workshops/"
+  },
+  {
+    "from": "/writing/posts/what-is-content-design.html",
+    "to": "/writing/posts/what-is-content-design/"
+  }
+]

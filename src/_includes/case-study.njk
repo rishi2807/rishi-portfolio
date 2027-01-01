@@ -1,0 +1,36 @@
+---
+layout: base.njk
+ogType: article
+---
+<article class="article-wrap">
+  <div class="read-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &middot; <a href="/#work">Work</a> &middot; {{ shortTitle or title }}
+    </nav>
+    <header class="article-header">
+      <span class="tag-pill">{{ category }} &middot; {{ company }}</span>
+      <h1>{{ title }}</h1>
+      <p class="article-lead">{{ summary }}</p>
+      <dl class="article-meta-bar">
+        <div><dt>Role</dt><dd>{{ role }}</dd></div>
+        <div><dt>Company</dt><dd>{{ company }}</dd></div>
+        <div><dt>Year</dt><dd>{{ year }}</dd></div>
+        {% if tools %}<div><dt>Tools</dt><dd>{{ tools }}</dd></div>{% endif %}
+        {% if impact %}<div><dt>Impact</dt><dd>{{ impact }}</dd></div>{% endif %}
+      </dl>
+    </header>
+
+    <div class="article-body">
+      {{ content | safe }}
+    </div>
+
+    <div style="margin-top: 3rem;">
+      {% set newsletterId = "case-study" %}
+      {% include "newsletter-form.njk" %}
+    </div>
+
+    <p style="margin-top: 2rem;">
+      <a href="/#work">&larr; Back to all case studies</a>
+    </p>
+  </div>
+</article>

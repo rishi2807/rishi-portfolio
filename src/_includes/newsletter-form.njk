@@ -1,0 +1,40 @@
+<div class="newsletter-box" id="newsletter-signup">
+  <h3>{{ newsletterHeading or "Get weekly notes on AI in content design" }}</h3>
+  <p>{{ newsletterCopy or "Real content design problems, how I solved them, and free checklists and templates. One email a week, no filler." }}</p>
+  {% if site.kitFormId %}
+  <form
+    class="newsletter-form"
+    action="https://app.kit.com/forms/{{ site.kitFormId }}/subscriptions"
+    method="post"
+    data-sv-form="{{ site.kitFormId }}"
+  >
+    <label class="skip-link" for="kit-email-{{ newsletterId or 'default' }}">Email address</label>
+    <input
+      id="kit-email-{{ newsletterId or 'default' }}"
+      type="email"
+      name="email_address"
+      placeholder="you@company.com"
+      autocomplete="email"
+      required
+    />
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="newsletter-note">Unsubscribe in one click. Powered by Kit.</p>
+  {% else %}
+  <div class="newsletter-form" data-kit-pending="true">
+    <label class="skip-link" for="kit-email-{{ newsletterId or 'default' }}">Email address</label>
+    <input
+      id="kit-email-{{ newsletterId or 'default' }}"
+      type="email"
+      placeholder="you@company.com"
+      autocomplete="email"
+      disabled
+      aria-disabled="true"
+    />
+    <button type="button" disabled aria-disabled="true">Opening soon</button>
+  </div>
+  <p class="newsletter-note">
+    Newsletter sign-up is being connected to Kit. Until it's live, follow new posts via <a href="/writing/feed.xml">RSS</a> or <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>.
+  </p>
+  {% endif %}
+</div>

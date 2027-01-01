@@ -1,0 +1,77 @@
+---
+layout: base.njk
+pageTitle: "Privacy & Analytics · Rishi Sharma"
+description: "How writerishi.com uses Google Analytics (GA4), what data is and isn't collected, and how to opt out."
+permalink: "/privacy/"
+---
+<article class="article-wrap">
+  <div class="read-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &middot; Privacy &amp; analytics
+    </nav>
+    <header class="article-header">
+      <h1>Privacy &amp; analytics</h1>
+      <p class="article-lead">
+        Plain-language summary of what this site measures, what it doesn't, and how to change your preference at any time.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <h2>What this site uses</h2>
+      <p>
+        With your consent, writerishi.com loads <strong>Google Analytics 4 (GA4)</strong> (measurement ID <code>{{ site.ga4Id }}</code>) to understand which case studies and blog posts people read and how they found the site. IP anonymization is enabled, and no advertising, remarketing, or cross-site ad personalization features are used.
+      </p>
+      <p>
+        GA4 does not load until you click <strong>Accept analytics</strong> on the consent banner or below.
+      </p>
+
+      <h2>What this site does not do</h2>
+      <ul>
+        <li>No silent session fingerprinting or background device logging.</li>
+        <li>No third-party ad networks or data brokers.</li>
+        <li>No selling or sharing of contact form or newsletter details.</li>
+      </ul>
+
+      <h2>Contact form &amp; newsletter</h2>
+      <p>
+        If you submit the contact form, your name, email, and message are stored in Supabase and forwarded to Rishi Sharma via Resend so he can reply. If you subscribe to the newsletter (once Kit is connected), your email address is managed by Kit with one-click unsubscribe in every email.
+      </p>
+
+      <h2>Your analytics preference</h2>
+      <div class="info-card" style="margin: 1.25rem 0;">
+        <p id="privacy-status" style="margin-bottom: 1rem;">Checking your current preference...</p>
+        <div class="consent-actions">
+          <button type="button" class="consent-btn accept" id="privacy-accept">Enable analytics</button>
+          <button type="button" class="consent-btn" id="privacy-decline">Opt out of analytics</button>
+        </div>
+      </div>
+
+      <h2>Questions</h2>
+      <p>
+        Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> to ask about or delete any message you sent through this site.
+      </p>
+    </div>
+  </div>
+</article>
+
+<script>
+(function () {
+  var statusEl = document.getElementById("privacy-status");
+  function render() {
+    var v = window.writerishiConsent ? window.writerishiConsent.get() : null;
+    if (v === "granted") {
+      statusEl.textContent = "Current status: Google Analytics (GA4) is enabled in this browser.";
+    } else if (v === "denied") {
+      statusEl.textContent = "Current status: You have opted out of Google Analytics (GA4) in this browser.";
+    } else {
+      statusEl.textContent = "Current status: No choice saved yet. GA4 is paused until you accept.";
+    }
+  }
+  render();
+  document.addEventListener("writerishi:consent", render);
+  var a = document.getElementById("privacy-accept");
+  var d = document.getElementById("privacy-decline");
+  if (a) a.addEventListener("click", function () { window.writerishiConsent.set("granted"); });
+  if (d) d.addEventListener("click", function () { window.writerishiConsent.set("denied"); });
+})();
+</script>

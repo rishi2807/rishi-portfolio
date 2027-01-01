@@ -1,0 +1,61 @@
+<div class="consent-banner" id="consent-banner" role="region" aria-label="Analytics consent" hidden>
+  <p class="consent-text">
+    This site uses Google Analytics (GA4) only if you accept, to see which case studies and posts are useful. No advertising or fingerprinting. <a href="/privacy/">Privacy &amp; opt-out</a>.
+  </p>
+  <div class="consent-actions">
+    <button type="button" class="consent-btn" id="consent-decline">Decline</button>
+    <button type="button" class="consent-btn accept" id="consent-accept">Accept analytics</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "writerishi_analytics_consent";
+  var GA_ID = "{{ site.ga4Id }}";
+  var gaLoaded = false;
+
+  function loadGA() {
+    if (gaLoaded || !GA_ID) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID, { anonymize_ip: true });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+  }
+
+  window.writerishiConsent = {
+    get: function () {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    },
+    set: function (val) {
+      try { localStorage.setItem(KEY, val); } catch (e) {}
+      var banner = document.getElementById("consent-banner");
+      if (banner) banner.hidden = true;
+      if (val === "granted") {
+        loadGA();
+      } else {
+        window["ga-disable-" + GA_ID] = true;
+      }
+      document.dispatchEvent(new CustomEvent("writerishi:consent", { detail: val }));
+    }
+  };
+
+  var choice = window.writerishiConsent.get();
+  if (choice === "granted") {
+    loadGA();
+  } else if (choice === "denied") {
+    window["ga-disable-" + GA_ID] = true;
+  } else {
+    var banner = document.getElementById("consent-banner");
+    if (banner) banner.hidden = false;
+  }
+
+  var acc = document.getElementById("consent-accept");
+  var dec = document.getElementById("consent-decline");
+  if (acc) acc.addEventListener("click", function () { window.writerishiConsent.set("granted"); });
+  if (dec) dec.addEventListener("click", function () { window.writerishiConsent.set("denied"); });
+})();
+</script>

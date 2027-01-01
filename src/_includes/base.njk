@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any" />
+  <title>{{ pageTitle or title or site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}" />
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+  <link rel="alternate" type="application/atom+xml" title="Rishi Sharma — Writing" href="{{ site.url }}/writing/feed.xml" />
+
+  {% set ogImg = ogImage or site.defaultOgImage %}
+  <meta property="og:type" content="{{ ogType or 'website' }}" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:title" content="{{ pageTitle or title or site.title }}" />
+  <meta property="og:description" content="{{ description or site.description }}" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+  <meta property="og:image" content="{{ site.url }}{{ ogImg }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ pageTitle or title or site.title }}" />
+  <meta name="twitter:description" content="{{ description or site.description }}" />
+  <meta name="twitter:image" content="{{ site.url }}{{ ogImg }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto+Slab:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+
+  {% if isHome %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.name }}",
+    "jobTitle": "{{ site.jobTitle }}",
+    "url": "{{ site.url }}",
+    "email": "{{ site.email }}",
+    "sameAs": [
+      "{{ site.linkedin }}",
+      "{{ site.uxdx }}"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "{{ site.company }}"
+    },
+    "knowsAbout": [
+      "AI Content Design",
+      "Content Design",
+      "UX Writing",
+      "Content Systems",
+      "AI Tools",
+      "Pendo",
+      "Figma",
+      "Answer Engine Optimization"
+    ]
+  }
+  </script>
+  {% endif %}
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("rs_theme");
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">Rishi Sharma</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#builder">Builder</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#speaking">Speaking</a></li>
+          <li><a href="/writing/"{% if page.url and page.url.startsWith('/writing') %} aria-current="page"{% endif %}>Writing</a></li>
+          <li><a href="/#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <span id="themeLabel">Dark</span>
+        </button>
+        <a href="/#contact" class="nav-cta">Get in touch</a>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/#builder">Builder</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#speaking">Speaking</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/#newsletter">Newsletter</a></li>
+        <li><a href="/#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Rishi Sharma, {{ site.year }}</span>
+      <div class="footer-links">
+        <a href="/writing/">Writing</a>
+        <a href="/writing/feed.xml">RSS</a>
+        <a href="/privacy/">Privacy &amp; analytics</a>
+        <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  {% include "consent-analytics.njk" %}
+
+  <script>
+  (function () {
+    // Theme toggle
+    var btn = document.getElementById("themeToggle");
+    var lbl = document.getElementById("themeLabel");
+    function syncTheme() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(dark));
+        btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      }
+      if (lbl) lbl.textContent = dark ? "Light" : "Dark";
+    }
+    syncTheme();
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (dark) {
+          document.documentElement.removeAttribute("data-theme");
+          try { localStorage.setItem("rs_theme", "light"); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          try { localStorage.setItem("rs_theme", "dark"); } catch (e) {}
+        }
+        syncTheme();
+      });
+    }
+
+    // Accessible mobile menu
+    var menuBtn = document.getElementById("menuToggle");
+    var mobileNav = document.getElementById("mobile-nav");
+    function closeMenu() {
+      if (!menuBtn || !mobileNav) return;
+      mobileNav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open menu");
+    }
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener("click", function () {
+        var open = mobileNav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+      mobileNav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", closeMenu);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && mobileNav.classList.contains("open")) {
+          closeMenu();
+          menuBtn.focus();
+        }
+      });
+    }
+
+    // Console easter egg
+    console.log("%c RISHI SHARMA / PORTFOLIO ", "background:#0d0d0d;color:#1a73e8;font-size:13px;font-weight:bold;padding:5px 10px;");
+    console.log("Hey, you opened the console. Good instinct. Say hello: {{ site.email }}");
+  })();
+  </script>
+</body>
+</html>
