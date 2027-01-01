@@ -1,0 +1,48 @@
+---
+layout: base.njk
+ogType: article
+---
+<article class="article-wrap">
+  <div class="read-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &middot; <a href="/writing/">Writing</a> &middot; {{ shortTitle or title }}
+    </nav>
+    <header class="article-header">
+      {% if category %}<span class="tag-pill">{{ category }}</span>{% endif %}
+      <h1>{{ title }}</h1>
+      {% if description %}<p class="article-lead">{{ description }}</p>{% endif %}
+      <dl class="article-meta-bar">
+        <div><dt>Author</dt><dd>Rishi Sharma</dd></div>
+        <div><dt>Published</dt><dd><time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time></dd></div>
+        <div><dt>Reading time</dt><dd>{{ content | readingTime }}</dd></div>
+      </dl>
+    </header>
+
+    <div class="article-body">
+      {{ content | safe }}
+    </div>
+
+    {% if tags %}
+    <div class="tag-bar" style="margin-top: 2rem;">
+      {% for tag in tags %}
+        {% if tag != "posts" %}
+        <a class="tag-link" href="/writing/tags/{{ tag | slugifyTag }}/">#{{ tag }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="info-card" style="margin-top: 2rem;">
+      <p><strong>Rishi Sharma</strong> is Lead AI Content Designer at Birdeye with eight years of content design experience across SaaS, event tech, and AI products. He also builds internal content tools: a Figma plugin, a Chrome extension, and an AI style guide.</p>
+    </div>
+
+    <div style="margin-top: 2rem;">
+      {% set newsletterId = "post-footer" %}
+      {% include "newsletter-form.njk" %}
+    </div>
+
+    <p style="margin-top: 2rem;">
+      <a href="/writing/">&larr; All posts</a>
+    </p>
+  </div>
+</article>

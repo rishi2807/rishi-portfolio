@@ -1,0 +1,414 @@
+---
+layout: base.njk
+isHome: true
+pageTitle: "Rishi Sharma | Lead AI Content Designer at Birdeye"
+description: "Lead AI Content Designer at Birdeye with 8+ years in SaaS. Content systems, UX writing, AI tools built from scratch, and measurable product outcomes."
+---
+<!-- BOOT SCREEN (respects prefers-reduced-motion, no session logging) -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <p class="boot-name">RISHI SHARMA / PORTFOLIO</p>
+    <p class="boot-line" id="bl0">Initializing workspace...</p>
+    <p class="boot-line" id="bl1">Loading case studies and writing...</p>
+    <p class="boot-line" id="bl2"><span class="boot-ok">&#10003;</span> Portfolio ready.</p>
+    <button type="button" class="boot-skip" id="bootSkip">Skip</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-role">Lead AI Content Designer at Birdeye</p>
+        <h1 id="hero-heading">
+          I design content.<br />
+          I build tools.<br />
+          <span><span class="g-blue">I</span> <span class="g-red">m</span><span class="g-yellow">e</span><span class="g-blue">a</span><span class="g-green">s</span><span class="g-red">u</span><span class="g-yellow">r</span><span class="g-green">e</span> <span class="g-blue">b</span><span class="g-red">o</span><span class="g-yellow">t</span><span class="g-green">h</span><span class="g-blue">.</span></span>
+        </h1>
+        <p class="hero-sub">
+          8+ years designing product language, content systems, and AI-assisted UX writing workflows across B2B SaaS.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">See my work</a>
+          <a href="/writing/" class="btn-secondary">Read my writing</a>
+          <a href="#contact" class="btn-secondary">Say hello</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-num">40<sup>%</sup></div>
+            <div class="hstat-label">Drop in support cases from a single content redesign</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">35<sup>%</sup></div>
+            <div class="hstat-label">Fewer clicks to complete a workflow, through IA and copy changes</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">3</div>
+            <div class="hstat-label">Internal tools built from scratch: AI app, Figma plugin, Chrome extension</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">4</div>
+            <div class="hstat-label">International conferences: UXDX, ContentEd, Utterly Content, DDX Dubai</div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-portrait">
+        <img
+          src="/assets/images/rishi-hero-modern-art.webp"
+          width="819"
+          height="1024"
+          alt="Rishi Sharma: illustrated portrait with the line Keep building. Keep growing."
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS STRIP -->
+<div class="marquee-wrap" aria-label="Core capabilities">
+  <div class="marquee-track">
+    <span>AI Content Design</span><span class="marquee-sep">+</span>
+    <span>UX Writing</span><span class="marquee-sep">+</span>
+    <span>Content Systems</span><span class="marquee-sep">+</span>
+    <span>Prompt Engineering</span><span class="marquee-sep">+</span>
+    <span>Figma Variables &amp; Plugins</span><span class="marquee-sep">+</span>
+    <span>Pendo &amp; GA4</span><span class="marquee-sep">+</span>
+    <span>A/B Testing</span><span class="marquee-sep">+</span>
+    <span>Readability Audits</span><span class="marquee-sep">+</span>
+    <span>SEO &amp; AEO</span>
+  </div>
+</div>
+
+<!-- SELECTED WORK -->
+<section class="section" id="work" aria-labelledby="work-heading">
+  <div class="container">
+    <p class="section-kicker">Selected work</p>
+    <h2 id="work-heading">Projects with a point.</h2>
+
+    <div class="featured-grid">
+      {% for cs in collections.caseStudies %}
+        {% if cs.data.featured %}
+        <article class="cs-card">
+          <a href="{{ cs.url }}" class="cs-card-thumb" tabindex="-1" aria-hidden="true">
+            {% if cs.data.thumb %}
+            <img src="{{ cs.data.thumb }}" width="{{ cs.data.thumbWidth or 1100 }}" height="{{ cs.data.thumbHeight or 620 }}" alt="" loading="lazy" decoding="async" />
+            {% else %}
+            <span class="cs-card-thumb-text">{{ cs.data.shortTitle or cs.data.title }}</span>
+            {% endif %}
+          </a>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span class="tag-pill">{{ cs.data.category }}</span>
+              <span>{{ cs.data.company }} &middot; {{ cs.data.year }}</span>
+            </div>
+            <h3><a href="{{ cs.url }}">{{ cs.data.title }}</a></h3>
+            <p class="cs-card-summary">{{ cs.data.summary }}</p>
+            <div class="cs-card-impact">{{ cs.data.impact }}</div>
+            <a href="{{ cs.url }}" class="cs-card-link">Read case study &rarr;</a>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <h3 class="compact-heading">More case studies</h3>
+    <ul class="compact-list">
+      {% for cs in collections.caseStudies %}
+        {% if not cs.data.featured %}
+        <li class="compact-item">
+          <span class="compact-title">{{ cs.data.title }}</span>
+          <span class="compact-meta">{{ cs.data.company }} &middot; {{ cs.data.year }}</span>
+          <span class="compact-impact">{{ cs.data.impact }}</span>
+          <a href="{{ cs.url }}" class="compact-link">Read case study &rarr;</a>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section class="section section-dark" id="builder" aria-labelledby="builder-heading">
+  <div class="container">
+    <p class="section-kicker">Built, not just written</p>
+    <h2 id="builder-heading">Three tools.<br /><em>Zero engineering support.</em></h2>
+    <p class="builder-intro">
+      Content tooling usually gets deprioritized because it isn't a user-facing feature. So I learned enough to build the tools myself. These three are in use, and one won a category at Cvent's internal Technology AI Contest.
+    </p>
+    <div class="builder-grid">
+      <article class="bcard">
+        <div class="bnum">01</div>
+        <div class="blabel">Figma Plugin &middot; Birdeye &middot; 2025–2026</div>
+        <h3 class="btitle">Real-Time UX Content Validation Plugin</h3>
+        <div class="baward">Employee of the Month at Birdeye within 6 months</div>
+        <p class="bdesc">Checks UI copy against Birdeye's internal style guide inside Figma the moment a designer selects a text layer, covering 16 component types with zero async wait time.</p>
+        <a href="/case-studies/figma-plugin/">Read case study &rarr;</a>
+      </article>
+      <article class="bcard">
+        <div class="bnum">02</div>
+        <div class="blabel">Chrome Extension &middot; Birdeye &middot; 2026</div>
+        <h3 class="btitle">Live Environment Content Auditing Extension</h3>
+        <p class="bdesc">Audits live product pages directly in Chrome, scoring readability, sentence length, passive voice, and CTA clarity with one-click PDF, CSV, and JSON exports.</p>
+        <a href="/case-studies/chrome-extension/">Read case study &rarr;</a>
+      </article>
+      <article class="bcard">
+        <div class="bnum">03</div>
+        <div class="blabel">AI App &middot; Cvent &middot; 2024</div>
+        <h3 class="btitle">Glean AI App for UX Content Review</h3>
+        <div class="baward">Category winner, Cvent Technology AI Contest, 2024</div>
+        <p class="bdesc">Answered product teams' copy questions instantly using Cvent's content standards as the knowledge base, competing against entries from product and engineering.</p>
+        <a href="#contact">Ask me about this &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <p class="section-kicker">Background</p>
+    <h2 id="about-heading">A bit about me.</h2>
+    <div class="two-col">
+      <div class="prose">
+        <p>
+          I'm Lead AI Content Designer at Birdeye, where I design product language for AI features, build AI-powered content standards, and own end-to-end content design across a reputation management platform. Before Birdeye, I spent nearly three years at Cvent in event tech, and before that at Netcore Cloud working on a Customer Data Platform.
+        </p>
+        <p>
+          I've been in content design since 2017. The through-line across my work is building the systems behind the words: AI-assisted style guides, readability audits, error frameworks, and internal tools that help product teams ship clearer copy without waiting on a manual review.
+        </p>
+        <p>
+          On the technical side, I've shipped a Figma plugin, a Chrome extension, and a Glean AI app without engineering support, each solving a recurring bottleneck in how product teams write and review UI copy. I also measure content with Pendo, Google Analytics, Mixpanel, and Maze so decisions rest on evidence rather than preference.
+        </p>
+        <div class="skills-wrap" aria-label="Skills">
+          <span class="skill-chip">AI Content Design</span>
+          <span class="skill-chip">UX Writing</span>
+          <span class="skill-chip">Prompt Engineering</span>
+          <span class="skill-chip">Content Systems</span>
+          <span class="skill-chip">Information Architecture</span>
+          <span class="skill-chip">Voice &amp; Tone</span>
+          <span class="skill-chip">Error Frameworks</span>
+          <span class="skill-chip">Figma Plugins &amp; Variables</span>
+          <span class="skill-chip">A/B Testing (Maze)</span>
+          <span class="skill-chip">Flesch-Kincaid Audits</span>
+          <span class="skill-chip">Localization</span>
+          <span class="skill-chip">Accessibility</span>
+          <span class="skill-chip">SEO &amp; AEO</span>
+          <span class="skill-chip">Pendo</span>
+          <span class="skill-chip">Google Analytics</span>
+          <span class="skill-chip">Mixpanel</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-family: var(--serif); font-size: 1.05rem; margin-bottom: 1rem;">Work history</h3>
+        <div class="timeline">
+          <div>
+            <div class="tl-date">Jul 2025 – present</div>
+            <div class="tl-role">Lead AI Content Designer</div>
+            <div class="tl-co">Birdeye</div>
+          </div>
+          <div>
+            <div class="tl-date">Sep 2022 – Jun 2025</div>
+            <div class="tl-role">Lead Content Designer</div>
+            <div class="tl-co">Cvent</div>
+          </div>
+          <div>
+            <div class="tl-date">Dec 2021 – Sep 2022</div>
+            <div class="tl-role">Senior UX Writer</div>
+            <div class="tl-co">Netcore Cloud</div>
+          </div>
+          <div>
+            <div class="tl-date">Mar 2019 – Dec 2021</div>
+            <div class="tl-role">Team Leader, Media &amp; Marketing (UX)</div>
+            <div class="tl-co">Innovana Thinklabs</div>
+          </div>
+          <div>
+            <div class="tl-date">Mar 2017 – Feb 2019</div>
+            <div class="tl-role">Technical Content Writer (UX)</div>
+            <div class="tl-co">Tweaking Technologies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKING & CERTIFICATIONS -->
+<section class="section" id="speaking" aria-labelledby="speaking-heading">
+  <div class="container">
+    <p class="section-kicker">Speaking &amp; recognition</p>
+    <h2 id="speaking-heading">On stage too.</h2>
+    <div class="cards-2">
+      <article class="info-card">
+        <div class="info-card-kicker">UXDX USA &middot; 2024 &middot; Speaker</div>
+        <h3>Content Designing for Product Designers</h3>
+        <p>Made the case to product designers that UX writing is a core design skill, not a handoff step, and showed how to bring content into early flows.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-kicker">ContentEd &middot; 2024 &middot; Session Leader</div>
+        <h3>Prompt Engineering: Leaning on AI for Content Requirements</h3>
+        <p>A practical session on how prompt engineering works for content design and which frameworks produce reliable product copy.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-kicker">Utterly Content Global &middot; 2024 &middot; Presenter</div>
+        <h3>Beyond Words: AI-Driven Content Design</h3>
+        <p>How to pair AI and prompt engineering with human judgment to design better end-to-end user journeys.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-kicker">DDX Dubai &middot; 2024 &middot; Industry Representative</div>
+        <h3>AI, UX, and Global Design Strategy</h3>
+        <p>Represented Cvent in sessions covering ethical AI in product design, cross-cultural UX, and designing for global audiences.</p>
+      </article>
+    </div>
+
+    <div class="cert-row" aria-label="Certifications">
+      <div class="cert-card">
+        <img src="/assets/images/cert-hfi-cxa.webp" width="48" height="48" alt="" loading="lazy" />
+        <div>
+          <div class="cert-title">Certified User Experience Analyst (CXA)</div>
+          <div class="cert-org">Human Factors International</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <img src="/assets/images/cert-hfi-service-design.webp" width="48" height="48" alt="" loading="lazy" />
+        <div>
+          <div class="cert-title">Service Design Certification</div>
+          <div class="cert-org">Human Factors International</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <img src="/assets/images/cert-design-thinking-practitioner.webp" width="48" height="45" alt="" loading="lazy" />
+        <div>
+          <div class="cert-title">Enterprise Design Thinking Practitioner</div>
+          <div class="cert-org">IBM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section" id="newsletter" aria-labelledby="newsletter-heading">
+  <div class="container">
+    <p class="section-kicker">Writing &amp; free resources</p>
+    <h2 id="newsletter-heading">Practical notes on AI in content design.</h2>
+    {% set newsletterId = "home" %}
+    {% set newsletterHeading = "Join the weekly newsletter" %}
+    {% set newsletterCopy = "One post a week on real content design problems, AI tooling, and content systems—plus free checklists and templates as they launch." %}
+    {% include "newsletter-form.njk" %}
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" aria-labelledby="contact-heading" style="border-bottom: none;">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <p class="section-kicker">Contact</p>
+        <h2 id="contact-heading">Let's talk.</h2>
+        <p class="prose" style="color: var(--text-2); margin-bottom: 1.25rem;">
+          Product language, AI content systems, speaking, or leadership roles. Email or send a note here.
+        </p>
+        <p style="margin-bottom: 0.5rem;">
+          <strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </p>
+        <p>
+          <strong>LinkedIn:</strong> <a href="{{ site.linkedin }}" target="_blank" rel="noopener">linkedin.com/in/rishisharma6</a>
+        </p>
+      </div>
+
+      <form class="contact-form" id="contactForm" aria-label="Contact form">
+        <div class="field">
+          <label for="fname">Name</label>
+          <input id="fname" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="femail">Email</label>
+          <input id="femail" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" name="message" placeholder="What's on your mind?" required></textarea>
+        </div>
+        <button class="submit-btn" type="submit" id="fsub">Send message</button>
+        <p id="fstatus" role="status" aria-live="polite" style="font-size: 0.88rem; color: var(--green);"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Boot animation (runs once per tab session; skipped when prefers-reduced-motion is set)
+  var boot = document.getElementById("boot");
+  var skipBtn = document.getElementById("bootSkip");
+  var KEY = "rs_boot_seen";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function finishBoot() {
+    if (!boot) return;
+    boot.classList.add("done");
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    setTimeout(function () { if (boot && boot.parentNode) boot.parentNode.removeChild(boot); }, 420);
+  }
+
+  if (boot) {
+    if (reduced || sessionStorage.getItem(KEY) === "1") {
+      boot.parentNode.removeChild(boot);
+    } else {
+      if (skipBtn) skipBtn.addEventListener("click", finishBoot);
+      var lines = boot.querySelectorAll(".boot-line");
+      var idx = 0;
+      function step() {
+        if (idx >= lines.length) {
+          setTimeout(finishBoot, 380);
+          return;
+        }
+        lines[idx].classList.add("active");
+        idx++;
+        setTimeout(step, 260);
+      }
+      setTimeout(step, 120);
+    }
+  }
+
+  // Contact form via Supabase REST API (no external CDN script needed for faster LCP!)
+  var form = document.getElementById("contactForm");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = document.getElementById("fsub");
+      var status = document.getElementById("fstatus");
+      var name = document.getElementById("fname").value.trim();
+      var email = document.getElementById("femail").value.trim();
+      var message = document.getElementById("fmsg").value.trim();
+      if (!name || !email || !message) return;
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      fetch("{{ site.supabaseUrl }}/rest/v1/contact_messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "{{ site.supabaseAnonKey }}",
+          "Authorization": "Bearer {{ site.supabaseAnonKey }}",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ name: name, email: email, message: message })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("Request failed");
+        btn.textContent = "Sent";
+        status.textContent = "Thanks — your message is on its way.";
+        form.reset();
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = "Send message";
+        status.style.color = "var(--red)";
+        status.textContent = "Couldn't send right now. Please email {{ site.email }} directly.";
+      });
+    });
+  }
+})();
+</script>

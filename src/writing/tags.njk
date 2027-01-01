@@ -1,0 +1,40 @@
+---
+pagination:
+  data: collections.postTags
+  size: 1
+  alias: tag
+permalink: "/writing/tags/{{ tag | slugifyTag }}/"
+layout: base.njk
+eleventyComputed:
+  pageTitle: "{{ tag }} · Writing · Rishi Sharma"
+  description: "Posts tagged {{ tag }} by Rishi Sharma, Lead AI Content Designer at Birdeye."
+---
+<section class="article-wrap">
+  <div class="read-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &middot; <a href="/writing/">Writing</a> &middot; {{ tag }}
+    </nav>
+    <header class="article-header">
+      <span class="tag-pill">Topic</span>
+      <h1>{{ tag }}</h1>
+    </header>
+
+    <div class="post-list">
+      {% for post in collections.posts %}
+        {% if post.data.tags and tag in post.data.tags %}
+        <article class="post-item">
+          <div class="cs-card-meta">
+            <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+            <span>&middot; {{ post.templateContent | readingTime }}</span>
+          </div>
+          <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+          <p style="color: var(--text-2); margin-bottom: 0.75rem;">{{ post.data.description }}</p>
+          <a href="{{ post.url }}" class="cs-card-link">Read post &rarr;</a>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <p style="margin-top: 2rem;"><a href="/writing/">&larr; All posts</a></p>
+  </div>
+</section>

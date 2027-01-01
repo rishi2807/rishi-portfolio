@@ -1,0 +1,45 @@
+---
+layout: base.njk
+pageTitle: "Writing · Rishi Sharma"
+description: "Practical writing on AI in content design, UX writing, content systems, and tools built from scratch."
+permalink: "/writing/"
+---
+<section class="article-wrap">
+  <div class="read-container">
+    <header class="article-header">
+      <span class="tag-pill">Writing</span>
+      <h1>Things I've figured out the hard way.</h1>
+      <p class="article-lead">
+        Eight years of content design work across SaaS, event tech, and AI products. Practical posts on real problems and how they were solved—not the theory version.
+      </p>
+    </header>
+
+    <div class="tag-bar" aria-label="Filter by topic">
+      <a class="tag-link active" href="/writing/">All posts</a>
+      {% for tag in collections.postTags %}
+      <a class="tag-link" href="/writing/tags/{{ tag | slugifyTag }}/">{{ tag }}</a>
+      {% endfor %}
+      <a class="tag-link" href="/writing/feed.xml">RSS feed</a>
+    </div>
+
+    <div class="post-list">
+      {% for post in collections.posts %}
+      <article class="post-item">
+        <div class="cs-card-meta">
+          {% if post.data.category %}<span class="tag-pill">{{ post.data.category }}</span>{% endif %}
+          <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+          <span>&middot; {{ post.templateContent | readingTime }}</span>
+        </div>
+        <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+        <p style="color: var(--text-2); margin-bottom: 0.75rem;">{{ post.data.description }}</p>
+        <a href="{{ post.url }}" class="cs-card-link">Read post &rarr;</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top: 3rem;">
+      {% set newsletterId = "writing-index" %}
+      {% include "newsletter-form.njk" %}
+    </div>
+  </div>
+</section>
