@@ -12,6 +12,10 @@ tools: "Eleventy · HTML/CSS/JS · GitHub Pages · Supabase · Resend · GA4"
 impact: "Self-designed & coded · Static Eleventy architecture · Open, fast case studies"
 summary: "How I built and then upgraded writerishi.com from a single-file static template into an Eleventy-powered portfolio and weekly writing platform."
 description: "Meta case study on designing, coding, auditing, and upgrading writerishi.com for speed, clarity, privacy, and weekly writing."
+thumb: "/assets/images/previews/building-this-portfolio.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-building-this-portfolio.png"
 permalink: "/case-studies/building-this-portfolio/"
 ---
 

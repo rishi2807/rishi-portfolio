@@ -20,6 +20,12 @@ ogType: article
       </dl>
     </header>
 
+    {% if thumb %}
+    <figure class="article-hero">
+      <img src="{{ thumb }}" width="{{ thumbWidth or 1200 }}" height="{{ thumbHeight or 675 }}" alt="" decoding="async" fetchpriority="high" />
+    </figure>
+    {% endif %}
+
     <div class="article-body">
       {{ content | safe }}
     </div>

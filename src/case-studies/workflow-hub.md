@@ -12,6 +12,10 @@ tools: "Maze (A/B Testing) · Figma Variables"
 impact: "40% fewer support cases · 35% fewer clicks · +12% SUS score"
 summary: "Consolidated siloed workflow settings into a single Workflow Hub, replaced engineering shorthand with user language, and A/B tested copy via Maze."
 description: "How redesigning Cvent's Meeting Management Workflow Hub cut support cases by 40%, reduced navigation clicks by 35%, and raised SUS score by 12%."
+thumb: "/assets/images/previews/workflow-hub.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-workflow-hub.png"
 permalink: "/case-studies/workflow-hub/"
 ---
 

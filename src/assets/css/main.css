@@ -505,9 +505,19 @@ img { max-width: 100%; height: auto; display: block; }
   border-radius: 10px;
   overflow: hidden;
 }
+.compact-thumb {
+  display: block;
+  width: 112px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: var(--off-2);
+}
+.compact-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .compact-item {
   display: grid;
-  grid-template-columns: 1.7fr 0.8fr 1.2fr auto;
+  grid-template-columns: 112px 1.7fr 0.8fr 1.2fr auto;
   gap: 0.75rem 1rem;
   align-items: center;
   padding: 0.95rem 1.15rem;
@@ -520,7 +530,8 @@ img { max-width: 100%; height: auto; display: block; }
 .compact-impact { font-size: 0.86rem; color: var(--text-2); }
 .compact-link { font-size: 0.88rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
 @media (max-width: 760px) {
-  .compact-item { grid-template-columns: 1fr; gap: 0.35rem; }
+  .compact-item { grid-template-columns: 88px 1fr; gap: 0.35rem 0.85rem; }
+  .compact-thumb { width: 88px; grid-row: span 3; }
 }
 
 /* Builder Dark Band */
@@ -856,3 +867,12 @@ img { max-width: 100%; height: auto; display: block; }
   border-color: var(--punch);
   color: #ffffff;
 }
+
+.article-hero {
+  margin: 0 0 2.25rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: var(--off);
+}
+.article-hero img { display: block; width: 100%; height: auto; }

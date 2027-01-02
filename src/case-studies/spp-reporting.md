@@ -12,6 +12,10 @@ tools: "Terminology audit · Admin UI copy · Community documentation"
 impact: "Consistent regulated nomenclature · Clearer admin setup · Self-serve guidance"
 summary: "Standardized Spend Per Person (SPP) terminology and clarified admin configuration workflows for pharmaceutical compliance reporting."
 description: "How Rishi Sharma standardized Spend Per Person (SPP) terminology and configuration copy for Cvent's pharmaceutical compliance reporting."
+thumb: "/assets/images/previews/spp-reporting.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-spp-reporting.png"
 permalink: "/case-studies/spp-reporting/"
 ---
 

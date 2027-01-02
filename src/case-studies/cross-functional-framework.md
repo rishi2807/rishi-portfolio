@@ -12,6 +12,10 @@ tools: "Stakeholder discovery · Lifecycle touchpoint mapping · Workshops"
 impact: "4+ partner teams aligned · Earlier content involvement · Scalable onboarding"
 summary: "Mapped every product lifecycle touchpoint across engineering, product, support, and marketing so content design entered at ideation instead of copy handoff."
 description: "How Rishi Sharma built a cross-functional collaboration model at Cvent to bring content design into ideation rather than late copy reviews."
+thumb: "/assets/images/previews/cross-functional-framework.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-cross-functional-framework.png"
 permalink: "/case-studies/cross-functional-framework/"
 ---
 

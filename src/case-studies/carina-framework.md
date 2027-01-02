@@ -12,6 +12,10 @@ tools: "Design system documentation · A11Y & L10N standards"
 impact: "40+ components · 33% fewer reviews · 50% less version documentation"
 summary: "A component-by-component editorial framework for Cvent's Carina design system covering tone, character limits, accessibility, and localization."
 description: "Building Cvent's Carina Editorial Components Framework across 40+ UI components, cutting content reviews by 33%."
+thumb: "/assets/images/previews/carina-framework.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-carina-framework.png"
 permalink: "/case-studies/carina-framework/"
 ---
 

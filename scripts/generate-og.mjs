@@ -5,6 +5,7 @@ import { Resvg } from "@resvg/resvg-js";
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "src", "assets", "og");
 const POSTS_DIR = path.join(ROOT, "src", "writing", "posts");
+const CASE_STUDIES_DIR = path.join(ROOT, "src", "case-studies");
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -97,6 +98,56 @@ if (fs.existsSync(POSTS_DIR)) {
       title: titleM ? titleM[1] : slug,
       subtitle: descM ? descM[1] : "Practical notes on AI in content design, UX writing, and content systems.",
       outFile: path.join(OUT_DIR, `${slug}.png`),
+    });
+  }
+}
+
+// 3. Per-case-study OG images: illustration on the right, title on the left
+function renderCaseStudyCard({ kicker, title, imagePath, outFile }) {
+  const lines = wrapText(title, 22, 5);
+  const startY = 300 - ((lines.length - 1) * 54) / 2;
+  const titleSvg = lines
+    .map(
+      (line, idx) =>
+        `<text x="72" y="${startY + idx * 54}" font-family="DejaVu Serif, Georgia, serif" font-size="42" font-weight="700" fill="#202124">${escapeXml(line)}</text>`
+    )
+    .join("\n  ");
+  const ext = path.extname(imagePath).toLowerCase();
+  const mime = ext === ".webp" ? "image/webp" : ext === ".png" ? "image/png" : "image/jpeg";
+  const data = fs.readFileSync(imagePath).toString("base64");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#1a73e8"/>
+  <defs><clipPath id="art"><rect x="600" y="160" width="552" height="311" rx="18"/></clipPath></defs>
+  <image x="600" y="160" width="552" height="311" preserveAspectRatio="xMidYMid meet" clip-path="url(#art)" href="data:${mime};base64,${data}" xlink:href="data:${mime};base64,${data}"/>
+  <rect x="600" y="160" width="552" height="311" rx="18" fill="none" stroke="#dadce0" stroke-width="2"/>
+  <text x="72" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#1557b0" letter-spacing="1.5">${escapeXml(kicker.toUpperCase())}</text>
+  ${titleSvg}
+  <line x1="72" y1="520" x2="540" y2="520" stroke="#dadce0" stroke-width="1.5"/>
+  <text x="72" y="560" font-family="DejaVu Serif, Georgia, serif" font-size="24" font-weight="700" fill="#202124">Rishi Sharma</text>
+  <text x="540" y="560" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#1557b0">writerishi.com</text>
+</svg>`;
+  const resvg = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } });
+  fs.writeFileSync(outFile, resvg.render().asPng());
+}
+
+if (fs.existsSync(CASE_STUDIES_DIR)) {
+  const files = fs.readdirSync(CASE_STUDIES_DIR).filter((f) => f.endsWith(".md"));
+  for (const file of files) {
+    const raw = fs.readFileSync(path.join(CASE_STUDIES_DIR, file), "utf8");
+    const fmMatch = raw.match(/^---\s*([\s\S]*?)\s*---/);
+    if (!fmMatch) continue;
+    const fm = fmMatch[1];
+    const thumbM = fm.match(/^thumb:\s*["']?(.+?)["']?\s*$/m);
+    if (!thumbM) continue;
+    const titleM = fm.match(/^title:\s*["']?(.+?)["']?\s*$/m);
+    const catM = fm.match(/^category:\s*["']?(.+?)["']?\s*$/m);
+    const slug = file.replace(/\.md$/, "");
+    renderCaseStudyCard({
+      kicker: `Case study${catM ? " · " + catM[1] : ""}`,
+      title: titleM ? titleM[1] : slug,
+      imagePath: path.join(ROOT, "scripts", "og-art", `${slug}.png`),
+      outFile: path.join(OUT_DIR, `case-study-${slug}.png`),
     });
   }
 }

@@ -12,6 +12,10 @@ tools: "AI contextual guidance · Design system standards"
 impact: "5+ product surfaces · 1 source of truth"
 summary: "Replaced static style guide docs with a contextual AI-powered content system covering error frameworks, messaging patterns, voice and tone, and AI agent guidelines."
 description: "How Rishi Sharma built an AI-powered style guide, error framework, and AI agent content standards across Birdeye's multi-product platform."
+thumb: "/assets/images/previews/ai-style-guide.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-ai-style-guide.png"
 permalink: "/case-studies/ai-style-guide/"
 ---
 

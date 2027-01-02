@@ -12,9 +12,10 @@ tools: "Figma Plugin API · TypeScript · Deno · OpenAI"
 impact: "Instant in-Figma reviews · 16 component rule sets · Employee of the Month"
 summary: "A Figma plugin that reviews UI copy against Birdeye's internal style guide the moment a designer selects a text layer—no Slack pings, no async wait."
 description: "How Rishi Sharma built a real-time UX writing validator plugin inside Figma using TypeScript, Deno, and OpenAI to eliminate async copy review bottlenecks."
-thumb: "/assets/images/figma-plugin/screen-06.webp"
-thumbWidth: 1100
-thumbHeight: 672
+thumb: "/assets/images/previews/figma-plugin.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-figma-plugin.png"
 permalink: "/case-studies/figma-plugin/"
 ---
 

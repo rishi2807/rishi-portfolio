@@ -119,6 +119,11 @@ description: "Lead AI Content Designer at Birdeye with 8+ years in SaaS. Content
       {% for cs in collections.caseStudies %}
         {% if not cs.data.featured %}
         <li class="compact-item">
+          {% if cs.data.thumb %}
+          <a href="{{ cs.url }}" class="compact-thumb" tabindex="-1" aria-hidden="true">
+            <img src="{{ cs.data.thumb }}" width="{{ cs.data.thumbWidth or 1200 }}" height="{{ cs.data.thumbHeight or 675 }}" alt="" loading="lazy" decoding="async" />
+          </a>
+          {% endif %}
           <span class="compact-title">{{ cs.data.title }}</span>
           <span class="compact-meta">{{ cs.data.company }} &middot; {{ cs.data.year }}</span>
           <span class="compact-impact">{{ cs.data.impact }}</span>

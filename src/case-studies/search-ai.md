@@ -12,9 +12,10 @@ tools: "Figma · Content systems · A/B copy frameworks"
 impact: "3-month launch window · Fastest-selling recent Birdeye launch · Employee of the Month"
 summary: "Building a content vocabulary and full-product language system from scratch for Search AI—Birdeye's product for tracking visibility in ChatGPT, Gemini, and Perplexity."
 description: "Case study on designing the language system, dashboard microcopy, landing page, and email flows for Birdeye Search AI in a 3-month launch window."
-thumb: "/assets/images/search-ai/screen-01.webp"
-thumbWidth: 1100
-thumbHeight: 692
+thumb: "/assets/images/previews/search-ai.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-search-ai.png"
 permalink: "/case-studies/search-ai/"
 ---
 

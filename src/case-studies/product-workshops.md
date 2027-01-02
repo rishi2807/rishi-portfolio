@@ -12,6 +12,10 @@ tools: "Live product walkthroughs · Content Design + Localization"
 impact: "1-hour recurring format · Earlier L10N risk flags · Shared product context"
 summary: "Created recurring 1-hour hands-on product walkthroughs bringing Content Design and Localization teams into the actual interface instead of slide decks."
 description: "How 1-hour hands-on product walkthrough workshops aligned Cvent's Content Design and Localization teams."
+thumb: "/assets/images/previews/product-workshops.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-product-workshops.png"
 permalink: "/case-studies/product-workshops/"
 ---
 

@@ -12,6 +12,10 @@ tools: "Style guide · Team workshops · Product audits"
 impact: "Faster scannability · Cleaner localization · Consistent brand voice"
 summary: "Led a style-guide rule, writer workshops, and product audit to stop burying user actions behind clauses starting with 'Because,' 'While,' 'Although,' and 'Once.'"
 description: "How cutting subordinating conjunctions across Cvent improved UI scannability, localization accuracy, and voice consistency."
+thumb: "/assets/images/previews/subordinating-conjunctions.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-subordinating-conjunctions.png"
 permalink: "/case-studies/subordinating-conjunctions/"
 ---
 

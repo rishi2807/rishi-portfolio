@@ -12,6 +12,10 @@ tools: "UX copy standards · Localization guidelines"
 impact: "Unified unit standard · Imperial/metric toggle · Global usability"
 summary: "Standardized inconsistent area abbreviations ('SF', 'sq ft', 'ft2'), added a sq. ft. / sq. m toggle with location defaults, and clarified seating space rules."
 description: "Case study on standardizing measurement units, adding imperial/metric switching, and writing seating tooltips for Cvent's Meeting Space Calculator."
+thumb: "/assets/images/previews/meeting-space-calculator.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-meeting-space-calculator.png"
 permalink: "/case-studies/meeting-space-calculator/"
 ---
 

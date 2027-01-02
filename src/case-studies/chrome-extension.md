@@ -12,9 +12,10 @@ tools: "Chrome Extension API · JavaScript · DOM Inspection · chrome.storage.l
 impact: "Live page scoring · PDF/CSV/JSON exports · Competitor benchmarking"
 summary: "A Chrome extension I designed and built from scratch to audit live rendered product pages for readability, passive voice, sentence length, and CTA quality."
 description: "Case study on building Birdeye UXW Auditor, a Chrome extension that scores live product copy and exports structured PDF, CSV, and JSON audit reports."
-thumb: "/assets/images/chrome-extension/screen-01.webp"
-thumbWidth: 1100
-thumbHeight: 330
+thumb: "/assets/images/previews/chrome-extension.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-chrome-extension.png"
 permalink: "/case-studies/chrome-extension/"
 ---
 

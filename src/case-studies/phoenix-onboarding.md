@@ -12,6 +12,10 @@ tools: "Pendo"
 impact: "5 persona segments · 0 engineering dependency · Higher feature adoption"
 summary: "Built persona-segmented in-app onboarding for Cvent's Phoenix venue sourcing redesign entirely in Pendo, with zero sprint dependency."
 description: "How Rishi Sharma shipped persona-targeted Pendo onboarding for five planner segments during Cvent's Phoenix venue sourcing redesign."
+thumb: "/assets/images/previews/phoenix-onboarding.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-phoenix-onboarding.png"
 permalink: "/case-studies/phoenix-onboarding/"
 ---
 

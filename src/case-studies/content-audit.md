@@ -12,6 +12,10 @@ tools: "Flesch-Kincaid readability · 10-dimension scoring matrix"
 impact: "10 audit dimensions · 2 repeatable audit modes"
 summary: "Created a repeatable full and rolling content audit framework centered on Flesch-Kincaid scoring and a 10-dimension quality model."
 description: "How Rishi Sharma built a 10-dimension, Flesch-Kincaid content audit framework at Cvent to make content quality measurable."
+thumb: "/assets/images/previews/content-audit.webp"
+thumbWidth: 1200
+thumbHeight: 675
+ogImage: "/assets/og/case-study-content-audit.png"
 permalink: "/case-studies/content-audit/"
 ---
 
