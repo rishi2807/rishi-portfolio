@@ -42,11 +42,6 @@ Lead Content Designer across the full product surface:
 - **Push back on jargon and alarmist banners:** Rewrote score-change banners so they explained *why* a metric moved instead of triggering panic with internal shorthand.
 - **Align directly with leadership on section titles:** Worked directly with the CPO on interface conventions such as avoiding question marks in section titles so the dashboard read with authority and clarity.
 
-<figure>
-  <img src="/assets/images/search-ai/screen-01.webp" width="1100" height="692" alt="Chat with Anil Panguluri (CPO) about question marks in section titles" loading="lazy" decoding="async" />
-  <figcaption>Direct alignment with product leadership on dashboard title conventions.</figcaption>
-</figure>
-
 ## Before and after copy
 
 <!-- TODO: Add the full original PM draft and final shipped wording for the visibility score banner rewrite (source notes mention replacing "LLM searches" and "Score fell?" with calmer explanatory copy). -->
@@ -56,11 +51,6 @@ Lead Content Designer across the full product surface:
 - **3-month launch window:** Full content coverage from inception to beta across dashboard, landing page, emails, and content system.
 - **Strong post-launch revenue impact:** Called out by Birdeye's CPO as the fastest-selling product launch at Birdeye in recent history, delivering strong post-launch revenue impact for the business.
 - **Recognition:** Cited directly as a reason I was recognized as Employee of the Month at Birdeye.
-
-<figure>
-  <img src="/assets/images/search-ai/screen-02.webp" width="1100" height="392" alt="Shivani Singh Deo appreciation message on Slack" loading="lazy" decoding="async" />
-  <figcaption>Team recognition shared on Slack following the Search AI launch.</figcaption>
-</figure>
 
 ## What I'd do differently
 

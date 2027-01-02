@@ -40,21 +40,6 @@ Solo builder and content designer. I audited three months of reviews, codified t
 - **Write annotations directly onto the Figma canvas:** Validation results attach as structured Figma annotations under a *Content* category—visible alongside Dev Mode properties—showing failed checks and ready-to-use rewrites.
 
 <figure>
-  <img src="/assets/images/figma-plugin/screen-01.webp" width="1100" height="350" alt="Birdeye UXW Agent in Figma plugin menu" loading="lazy" decoding="async" />
-  <figcaption>The plugin listed under Figma's plugin menu, accessible to the whole design team.</figcaption>
-</figure>
-
-<figure>
-  <img src="/assets/images/figma-plugin/screen-03.webp" width="1100" height="581" alt="Plugin open alongside a real Figma file being reviewed" loading="lazy" decoding="async" />
-  <figcaption>Running live validation directly alongside a production Figma flow.</figcaption>
-</figure>
-
-<figure>
-  <img src="/assets/images/figma-plugin/screen-06.webp" width="1100" height="672" alt="Not aligned annotation with failed checks and rewrites" loading="lazy" decoding="async" />
-  <figcaption>Structured feedback attached directly to the canvas with failed checks and concrete rewrites.</figcaption>
-</figure>
-
-<figure>
   <img src="/assets/images/figma-plugin/screen-09.webp" width="1100" height="867" alt="Annotation visible alongside dev panel properties" loading="lazy" decoding="async" />
   <figcaption>Content annotations remain visible alongside engineering properties in Dev Mode.</figcaption>
 </figure>

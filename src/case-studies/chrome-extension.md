@@ -39,26 +39,6 @@ Solo builder from discovery to shipped extension. I defined the UX Clarity scori
 - **Export for two audiences:** Generates both a PM-ready CSV/PDF report (with score breakdown and verbatim findings) and a structured JSON report, using a consistent naming convention (`uxw-audit_[page-slug]_[YYYY-MM-DD]`).
 - **Enable cross-site competitor comparison via browser storage:** Because you can't view two sites in one tab simultaneously, Phase 2 saves a baseline audit in `chrome.storage.local` and compares it side-by-side when you audit a competitor page.
 
-<figure>
-  <img src="/assets/images/chrome-extension/screen-01.webp" width="1100" height="330" alt="Extension showing UX Clarity Score of 58, Needs Review, with findings panel open" loading="lazy" decoding="async" />
-  <figcaption>Live audit showing a UX Clarity Score with categorized findings.</figcaption>
-</figure>
-
-<figure>
-  <img src="/assets/images/chrome-extension/screen-03.webp" width="1100" height="376" alt="Findings expanded showing passive voice" loading="lazy" decoding="async" />
-  <figcaption>Expanded findings highlighting passive voice and long sentences directly from the rendered UI.</figcaption>
-</figure>
-
-<figure>
-  <img src="/assets/images/chrome-extension/screen-05.webp" width="1100" height="644" alt="Exported PDF report showing score 73 Good with full findings" loading="lazy" decoding="async" />
-  <figcaption>Exported PDF report with score breakdown, signals, and verbatim findings.</figcaption>
-</figure>
-
-<figure>
-  <img src="/assets/images/chrome-extension/screen-07.webp" width="1100" height="380" alt="Full benchmark comparison table" loading="lazy" decoding="async" />
-  <figcaption>Phase 2 competitor comparison table powered by chrome.storage.local.</figcaption>
-</figure>
-
 ## Before and after copy
 
 <!-- TODO: Add 2–3 real before/after UI copy examples improved after running the extension on live Birdeye pages. -->
